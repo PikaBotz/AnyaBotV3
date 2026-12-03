@@ -1,67 +1,32 @@
-# Queen Anya Gen 3 (`v3.1.0`)
-
-A modular, multi-platform bot framework with interactive arcade games, leveling & 2K rank cards, AI chat, media tools, cloud database protection (`WriteShield`), and an in-chat plugin store.
+[Tap here](https://webx-pika.vercel.app/bots?bot=anyabot-v3) to visit bot's profile and deployment guide page.
 
 ---
 
-## 1-Click Browser Deployment
+<p>
+  <img align="left" src="https://pub-2c2f7c46a4c74717832bc2cfc7db04b7.r2.dev/assets/LOGO.jpg" width="96" height="96" alt="Anya V3 Logo" />
+  <h1>Anya V3 ⚡</h1>
+  A fast, modular multi-platform bot framework for WhatsApp &amp; Telegram — featuring interactive arcade games, leveling &amp; 2K rank cards, AI chat, media &amp; sticker tools, cloud database WriteShield protection, an in-chat plugin store, and automatic Eco/Pro Mode tuning for both 512 MB free cloud tiers and full servers.
+</p>
 
-Deploy directly from your browser using the pre-built multi-architecture Docker image (`linux/amd64` + `linux/arm64`) — no terminal or local setup required.
+<br clear="left"/>
 
-* **Koyeb (Pre-Built Docker Image):**
-  [Deploy to Koyeb](https://app.koyeb.com/deploy?type=docker&image=ghcr.io/pikabotz/anyabot:latest&name=anyabot-v3&ports=8080;http;/&env[BTYPE_MODE]=TG&env[PORT]=8080&env[PYTHON_TORCH_DEVICE]=cpu&env[AUTO_OVERLAY_UPDATE]=true)
-* **Render (Blueprint):**
-  [Deploy to Render](https://render.com/deploy?repo=https://github.com/PikaBotz/AnyaBotV3)
-* **Interactive Guided Builder:**
-  Configure your platform (`TG` / `WA` / `WA+TG`) and generate pre-filled deploy links on the **webX User Bots** page.
+> **Note:** Full documents (`ARCHITECTURE.md` &amp; `CHANGELOG.md`) for this bot structure and codebase can only be seen after successfully installing the full zip.
 
-> **Free Cloud Tier Tip:** On 512 MB free hosts (Koyeb / Render), Anya automatically enables **Eco Mode** so it never crashes from low memory. Add a free `DATABASE_URL` (MongoDB Atlas, Neon PostgreSQL, or MySQL) so user data survives container restarts.
-
----
-
-## Panel / VPS / Local Setup (Zero-Touch Bootstrapper)
-
-Requires **Node.js 20–25**.
-
-```bash
-git clone https://github.com/PikaBotz/AnyaBotV3.git
-cd AnyaBotV3
-cp .env.example .env
-# Edit .env with your tokens & settings
-npm start
-```
-
-On first run, `index.js` automatically fetches the latest SHA-256 verified release manifest from Cloudflare R2, extracts the runtime, installs dependencies, and boots the bot. Future updates can be triggered straight from chat with `/update`.
+📦 [Tap here](https://pub-2c2f7c46a4c74717832bc2cfc7db04b7.r2.dev/releases/latest/AnyaBotV3-latest.zip) to download full repo zip.
 
 ---
 
-## Self-Hosted Docker
+### 📊 Live Development Activity *(Synced from Private Core)*
 
-```bash
-cp .env.example .env
-# Edit .env with your settings
-docker compose up -d
-```
-
----
-
-## Key Environment Variables
-
-| Variable | Description |
-| --- | --- |
-| `BTYPE_MODE` | Runtime mode: `TG`, `WA`, or `WA+TG` |
-| `TELEGRAM_BOT_TOKEN` | Bot token from `@BotFather` (required for `TG` / `WA+TG`) |
-| `TELEGRAM_OWNER_ID` | Numeric Telegram user ID for owner access |
-| `SESSION_ID` | Session identifier for multi-device pairing (required for `WA` / `WA+TG`) |
-| `OWNER_NUMBER` | Owner phone number with country code, no `+` sign |
-| `DATABASE_URL` | Optional cloud DB URI (`mongodb+srv://`, `postgres://`, `mysql://`, `mssql://`) |
-| `RENDER_DEPLOY_HOOK_URL` | Optional Render Deploy Hook for permanent `/update` redeploys |
-| `KOYEB_API_TOKEN` | Optional Koyeb API token for permanent `/update` redeploys |
-
-See `.env.example` for all optional tuning knobs (`WriteShield`, heavy-job memory budget, PyTorch CPU/CUDA selection).
+<p align="center">
+  <img src="https://pub-2c2f7c46a4c74717832bc2cfc7db04b7.r2.dev/stats/repo-overview.svg" alt="Anya V3 Private Core Overview" />
+</p>
+<p align="center">
+  <img src="https://pub-2c2f7c46a4c74717832bc2cfc7db04b7.r2.dev/stats/activity-graph.svg" alt="Anya V3 Commit Activity Graph" />
+</p>
 
 ---
 
-## Disclaimer
+### ⚠️ Disclaimer
 
-This project is an independent, community-built automation framework intended for personal and educational use. It is not affiliated with, endorsed by, or officially connected to any third-party messaging platform. Users are responsible for complying with the terms of service of any platform they connect to.
+This project is an independent, community-built automation framework intended for personal and educational use. It is not affiliated with, endorsed by, or officially connected to any third-party messaging platform or service. Users are solely responsible for how they deploy and use this software and for complying with the terms of service of any platform they connect to.
