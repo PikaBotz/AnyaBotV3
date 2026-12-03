@@ -19,10 +19,10 @@
 ### 📊 Live Development Activity *(Last 3 Months)*
 
 <p align="center">
-  <img src="https://pub-2c2f7c46a4c74717832bc2cfc7db04b7.r2.dev/stats/repo-overview.svg" alt="Anya V3 Private Core Overview" />
+  <img width="100%" src="https://pub-2c2f7c46a4c74717832bc2cfc7db04b7.r2.dev/stats/repo-overview.svg" alt="Anya V3 Private Core Overview" />
 </p>
 <p align="center">
-  <img src="https://pub-2c2f7c46a4c74717832bc2cfc7db04b7.r2.dev/stats/activity-graph.svg" alt="Anya V3 3-Month Commit Activity Graph" />
+  <img width="100%" src="https://pub-2c2f7c46a4c74717832bc2cfc7db04b7.r2.dev/stats/activity-graph.svg" alt="Anya V3 3-Month Commit Activity Graph" />
 </p>
 
 ---
