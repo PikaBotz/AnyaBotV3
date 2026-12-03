@@ -1,0 +1,21 @@
+{
+  "name": "anyabot-v3",
+  "version": "3.1.0",
+  "description": "Queen Anya Gen 3 \u2014 Modular multi-platform bot framework with plugin store, AI, arcade, and media tools",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=20.0.0 <26.0.0",
+    "npm": ">=10.0.0"
+  },
+  "author": "PikaBotz",
+  "license": "MIT",
+  "homepage": "https://github.com/PikaBotz/AnyaBotV3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PikaBotz/AnyaBotV3.git"
+  }
+}

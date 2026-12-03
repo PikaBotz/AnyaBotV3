@@ -1,0 +1,11 @@
+node_modules/
+python_runtime/
+data/
+database/
+dist/
+.env
+*.log
+error_debug.txt
+repo.zip
+temp_extract_folder/
+.DS_Store
