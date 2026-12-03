@@ -15,7 +15,7 @@ services:
       - key: AUTO_OVERLAY_UPDATE
         value: "true"
       - key: BOT_NAME
-        value: Queen Anya
+        value: Anya V3
       - key: BOT_PREFIX
         value: /
       - key: TELEGRAM_BOT_TOKEN

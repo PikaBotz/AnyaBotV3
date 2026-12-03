@@ -1,7 +1,7 @@
 {
   "name": "anyabot-v3",
   "version": "3.1.0",
-  "description": "Queen Anya Gen 3 — Modular multi-platform bot framework with plugin store, AI, arcade, and media tools",
+  "description": "Anya V3 — Modular multi-platform bot framework with plugin store, AI, arcade, and media tools",
   "type": "module",
   "main": "index.js",
   "scripts": {
