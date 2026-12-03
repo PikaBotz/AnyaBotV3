@@ -438,6 +438,12 @@ async function performSetup(isUpdate = false, { overlayOnly = false, manifest = 
             setupLog("Merged existing .env configuration.", "success");
         }
 
+        const envExamplePath = path.join(__dirname, '.env.example');
+        if (!fs.existsSync(envPath) && fs.existsSync(envExamplePath)) {
+            fs.copyFileSync(envExamplePath, envPath);
+            setupLog("Created '.env' from '.env.example' — open '.env' (or 'config.js') to add your bot credentials.", "info");
+        }
+
         fs.rmSync(zipPath, { force: true });
         fs.rmSync(tempFolder, { recursive: true, force: true });
 
@@ -453,7 +459,10 @@ async function performSetup(isUpdate = false, { overlayOnly = false, manifest = 
         setupLog(isUpdate ? "Update completed successfully. Restarting bot..." : "Setup completed successfully.", "success");
 
         if (!isUpdate) {
-            setupLog("Configure your root '.env' file and restart the server to boot the bot.", "warn");
+            setupLog(
+                "Next step: Open '.env' (or 'config.js') in your bot folder, fill in BTYPE_MODE and your credentials (SESSION_ID for WA or TELEGRAM_BOT_TOKEN for TG), then restart the server.",
+                "warn",
+            );
         }
 
     } catch (error) {
@@ -903,9 +912,26 @@ const downloadFile = (url, dest) => {
         start(fs.existsSync(path.join(__dirname, "main.js")) ? "./main.js" : "./server.js");
         return;
       }
-      if (code !== 0) bootLog("error", `Worker exited with code ${code}.`);
       if (code === 0) return;
-      
+      if (code === 78) {
+        bootLog(
+          "warn",
+          "Paused waiting for setup — edit '.env' or 'config.js' (save to auto-start, or restart the server after setting host Environment Variables).",
+          "[SETUP]",
+        );
+        const watchTargets = [path.join(__dirname, ".env"), path.join(__dirname, "config.js"), args[0]];
+        const onConfigSaved = () => {
+          for (const target of watchTargets) fs.unwatchFile(target, onConfigSaved);
+          bootLog("info", "Configuration change detected; starting bot...", "[SETUP]");
+          start(file);
+        };
+        for (const target of watchTargets) {
+          fs.watchFile(target, { interval: 1500 }, onConfigSaved);
+        }
+        return;
+      }
+
+      bootLog("error", `Worker exited with code ${code}.`);
       fs.watchFile(args[0], () => { fs.unwatchFile(args[0]); start(file); });
     });
   }
