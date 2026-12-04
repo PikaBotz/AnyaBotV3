@@ -11,7 +11,7 @@
   "minROM": "8GB",
   "minCPU": "v1 Core",
   "minNodejs": "v20.x.x",
-  "minNPM": "v11.x.x",
+  "minNPM": "v10.x.x",
   "engines": {
     "node": ">=20.0.0 <26.0.0",
     "npm": ">=10.0.0"
