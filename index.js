@@ -1,7 +1,7 @@
 import cluster from "node:cluster";
 import path from "node:path";
 import fs from "node:fs";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import https from "node:https";
 import os from "node:os";
 import crypto from "node:crypto";
@@ -556,6 +556,14 @@ const downloadFile = (url, dest) => {
    * @returns {Promise<void>}
    */
   async function ensurePythonEnvironment() {
+    if (String(process.env.SKIP_BOOT_PYTHON_SETUP || "").toLowerCase() === "true") {
+      bootLog("info", "SKIP_BOOT_PYTHON_SETUP=true; using pre-baked Python environment.", "[PYTHON]");
+      return;
+    }
+    if (!fs.existsSync(INSTALL_DIR) && fs.existsSync("/opt/venv/bin/python")) {
+      bootLog("info", "Pre-baked container venv detected (/opt/venv); skipping boot pip install.", "[PYTHON]");
+      return;
+    }
     if (fs.existsSync(INSTALL_DIR)) {
       try {
         installPackages(getLocalPythonPath());
@@ -945,10 +953,46 @@ const entryFile = fs.existsSync(path.join(__dirname, 'main.js'))
   ? './main.js'
   : (fs.existsSync(path.join(__dirname, 'server.js')) ? './server.js' : null);
 
+function detectLowMemoryContainer() {
+    try {
+      const raw = fs.readFileSync("/sys/fs/cgroup/memory.max", "utf8").trim();
+      if (raw && raw !== "max") {
+        const mb = Math.floor(Number(raw) / (1024 * 1024));
+        if (Number.isFinite(mb) && mb > 0 && mb <= 640) return mb;
+      }
+    } catch {}
+    try {
+      const raw = fs.readFileSync("/sys/fs/cgroup/memory/memory.limit_in_bytes", "utf8").trim();
+      const bytes = Number(raw);
+      if (Number.isFinite(bytes) && bytes > 0 && bytes < 1e15) {
+        const mb = Math.floor(bytes / (1024 * 1024));
+        if (mb > 0 && mb <= 640) return mb;
+      }
+    } catch {}
+    return null;
+}
+
 if (entryFile) {
     await checkEphemeralBootOverlay();
     await ensurePythonEnvironment();
-    start(entryFile);
+
+    const lowRamMb = detectLowMemoryContainer();
+    const forceSingle = String(process.env.DOCKER_SINGLE_PROCESS || "").toLowerCase() === "true";
+    const forceCluster = String(process.env.DOCKER_SINGLE_PROCESS || "").toLowerCase() === "false";
+    const useSingleProcess =
+      (forceSingle || (!forceCluster && lowRamMb !== null)) &&
+      fs.existsSync(path.join(__dirname, "node_modules"));
+
+    if (useSingleProcess) {
+      bootLog(
+        "info",
+        `Single-process container mode active${lowRamMb ? ` (${lowRamMb} MB RAM container)` : ""}; launching ${entryFile} directly to save RAM.`,
+        "[BOOT]",
+      );
+      await import(pathToFileURL(path.join(__dirname, entryFile)).href);
+    } else {
+      start(entryFile);
+    }
 } else {
     if (fs.existsSync(path.join(__dirname, 'repo.zip'))) {
         fs.rmSync(path.join(__dirname, 'repo.zip'));

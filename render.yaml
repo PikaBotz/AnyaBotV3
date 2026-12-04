@@ -12,6 +12,12 @@ services:
         value: "8080"
       - key: PYTHON_TORCH_DEVICE
         value: cpu
+      - key: SKIP_BOOT_PYTHON_SETUP
+        value: "true"
+      - key: DOCKER_SINGLE_PROCESS
+        value: "true"
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=320 --dns-result-order=ipv4first
       - key: AUTO_OVERLAY_UPDATE
         value: "true"
       - key: BOT_NAME
