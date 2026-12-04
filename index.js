@@ -823,7 +823,7 @@ const downloadFile = (url, dest) => {
    */
   async function checkSystemRequirements() {
     let MINIMUM_NODE_VERSION = 20;
-    let MINIMUM_NPM_VERSION = 11;
+    let MINIMUM_NPM_VERSION = 10;
   
     const configPath = path.join(__dirname, "config.js");
   
