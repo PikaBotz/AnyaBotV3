@@ -75,6 +75,9 @@ let isRunning = false;
  * @type {NodeJS.Timeout|null}
  */
 let restartTimer = null;
+const crashTimestamps = [];
+const parsedMaxRestarts = Number.parseInt(process.env.MAX_RESTARTS_PER_MIN ?? "", 10);
+const MAX_RESTARTS_PER_MIN = Number.isFinite(parsedMaxRestarts) ? Math.max(1, Math.min(20, parsedMaxRestarts)) : 4;
 
 /**
  * Ensures the temporary directory exists upon startup.
@@ -914,7 +917,20 @@ const downloadFile = (url, dest) => {
     runtime.on("exit", async (code) => {
       isRunning = false;
       if (code === null) {
-        bootLog("warn", "Worker exited unexpectedly (code: null); restarting in 30s...");
+        const now = Date.now();
+        while (crashTimestamps.length > 0 && now - crashTimestamps[0] > 60_000) {
+          crashTimestamps.shift();
+        }
+        crashTimestamps.push(now);
+        if (crashTimestamps.length > MAX_RESTARTS_PER_MIN) {
+          bootLog(
+            "error",
+            `Crash-loop circuit breaker tripped (${crashTimestamps.length} worker crashes within 60s, limit ${MAX_RESTARTS_PER_MIN}). Halting auto-restarts — fix the error above and restart.`,
+            "[BOOT]",
+          );
+          return;
+        }
+        bootLog("warn", `Worker exited unexpectedly (code: null); restarting in 30s (${crashTimestamps.length}/${MAX_RESTARTS_PER_MIN} within 60s)...`);
         await delay(30000);
         if (isRunning) return;
         start(fs.existsSync(path.join(__dirname, "main.js")) ? "./main.js" : "./server.js");
