@@ -7,9 +7,9 @@
   "scripts": {
     "start": "node index.js"
   },
-  "minRAM": "1GB",
-  "minROM": "8GB",
-  "minCPU": "v1 Core",
+  "minRAM": "512MB",
+  "minROM": "3GB",
+  "minCPU": "v0.5 Core",
   "minNodejs": "v20.x.x",
   "minNPM": "v10.x.x",
   "engines": {
