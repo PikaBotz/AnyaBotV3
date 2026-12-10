@@ -840,7 +840,7 @@ const downloadFile = (url, dest) => {
   
     if (fs.existsSync(configPath)) {
       try {
-          const { default: Cg } = await import("./config.js");
+          const { default: Cg } = await import("#config");
           MINIMUM_NODE_VERSION = Cg.MINIMUM_NODE_VERSION || MINIMUM_NODE_VERSION;
           MINIMUM_NPM_VERSION = Cg.MINIMUM_NPM_VERSION || MINIMUM_NPM_VERSION;
       } catch (e) {}
@@ -887,6 +887,7 @@ const downloadFile = (url, dest) => {
     const args = [path.join(__dirname, file), newArgs, ...process.argv.slice(2)];
     cluster.setupPrimary({ exec: path.join(__dirname, file), args: args.slice(1) });
     let runtime = cluster.fork();
+    let intentionalStop = false;
   
   restartTimer = setTimeout(() => {
       if (!runtime.isDead()) {
@@ -895,17 +896,22 @@ const downloadFile = (url, dest) => {
   }, 48 * 60 * 60 * 1000); 
 
     runtime.on("message", async (data) => {
-      if (!data) return;
+      if (!data || intentionalStop) return;
       if (data[0] === "reset") {
+          intentionalStop = true;
+          if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; }
           runtime.process.exitCode = 0;
-          runtime.kill();
+          try { runtime.kill(); } catch {}
           isRunning = false;
+          await delay(800);
           start(file, data[1] || "");
       }
       
       if (data[0] === "update") {
+          intentionalStop = true;
+          if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; }
           runtime.process.exitCode = 0;
-          runtime.kill();
+          try { runtime.kill(); } catch {}
           isRunning = false;
           const overlayOnly = data[1] === "--overlay";
           bootLog("info", overlayOnly ? "Applying fast code-only overlay update..." : "Remote update triggered; applying update...", "[UPDATE]");
@@ -915,6 +921,7 @@ const downloadFile = (url, dest) => {
     });
     
     runtime.on("exit", async (code) => {
+      if (intentionalStop) return;
       isRunning = false;
       if (code === null) {
         const now = Date.now();
